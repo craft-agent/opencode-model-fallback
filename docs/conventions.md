@@ -408,8 +408,8 @@ and the plugin checks them.
   nor can one be created for it, and a standing answer never covers it: the
   plugin makes its permission `ask` with nothing to save. An OpenCode run with
   every approval skipped asks about nothing, and no package can tell; the
-  README says so. Revoking only narrows, so `grant_revoke` runs while `unattended`
-  is on without a grant.
+  [`permissions.md`](permissions.md#limits) says so. Revoking only narrows, so
+  `grant_revoke` runs while `unattended` is on without a grant.
 - **Grants and their use are signed with a key the host supplies.** The
   variable `<envPrefix>_GRANT_KEY` (at least 32 characters; a variable only,
   never a plugin option, so it stays out of configuration files)
