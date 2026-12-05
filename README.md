@@ -139,7 +139,7 @@ loading or saving, is renamed to `cooldowns.json.unreadable`, counts as empty
 and is told once in a notice; a file that cannot be written is told once too,
 and the cooldowns stay in memory. A provider's cooldown is saved as
 `<provider>/*`, which a version without `cooldown_scope` loads and ignores. The
-settings are in the [table](#settings): `max_wait_ms`, `cooldown_ms`,
+settings are in the [table](docs/settings.md): `max_wait_ms`, `cooldown_ms`,
 `cooldown_scope` and `state_dir`.
 
 ## Moves
@@ -396,11 +396,9 @@ of its route) whose short rate limit got a stretched wait retries after
 ## Tools and skills
 
 The plugin registers no tool by default. Each toolset comes with a skill that
-tells an agent how to use its tools. A skill names its toolset under `metadata`
-in its frontmatter (`metadata: { toolset: <name> }`, written as a block).
-OpenCode registers it only when the settings register at least one of that
-toolset's tools, so a profile with the toolset off, or with all its tools
-removed, does not see it; a skill without a toolset is always registered.
+tells an agent how to use its tools;
+[`docs/settings.md`](docs/settings.md#skills-and-toolsets) says which skills
+each harness registers.
 
 ### Grants (`grants`)
 
@@ -479,7 +477,7 @@ overrides OpenCode's permissions. The
 contract.
 
 1. In a session where a person answers, supply the key described under
-   [Settings](#settings), turn on the `grants` toolset alongside the job's
+   [Settings](docs/settings.md), turn on the `grants` toolset alongside the job's
    toolset, and ask the agent to delegate. It calls `fallback_grant_create`;
    the prompt shows the tool, targets, rate, days, every bound the tool
    declares (`no limit` for one left out) and the reason.
@@ -507,47 +505,7 @@ contract.
   only OpenCode versions that offer that hook run it.
 
 The OpenCode service keeps the environment it started with; see
-[Settings](#settings) before changing the job's variables.
-
-## Settings
-
-An option wins over its environment variable.
-
-| Setting          | Variable                                 | Meaning                                                                                                                                                    |
-| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `toolsets`       | `OPENCODE_MODEL_FALLBACK_TOOLSETS`       | the toolsets that are on, or `all`; default those `src/project.ts` names                                                                                   |
-| `read_only`      | `OPENCODE_MODEL_FALLBACK_READ_ONLY`      | registers no tool that writes; wins over every other setting                                                                                               |
-| `unattended`     | `OPENCODE_MODEL_FALLBACK_UNATTENDED`     | no person can answer: a write runs only under a grant that covers it; off by default                                                                       |
-| `grants_dir`     | `OPENCODE_MODEL_FALLBACK_GRANTS_DIR`     | where grants and their use are kept; default `$XDG_STATE_HOME/opencode-model-fallback/grants`, else `~/.local/state/opencode-model-fallback/grants`        |
-| `tools`          | `OPENCODE_MODEL_FALLBACK_TOOLS`          | single tools to add by ID, whatever their toolset                                                                                                          |
-| `exclude_tools`  | `OPENCODE_MODEL_FALLBACK_EXCLUDE_TOOLS`  | single tools to remove by ID; wins over `tools` and `toolsets`                                                                                             |
-| `language`       | `OPENCODE_MODEL_FALLBACK_LANGUAGE`       | the approval prompt's language, such as `ja`                                                                                                               |
-| `max_wait_ms`    | `OPENCODE_MODEL_FALLBACK_MAX_WAIT_MS`    | the longest wait, in milliseconds, a provider may ask of a rate limit before it counts as a limit; at least 0, default 10000                               |
-| `cooldown_ms`    | `OPENCODE_MODEL_FALLBACK_COOLDOWN_MS`    | how long, in milliseconds, a model that hit a limit is passed over when neither the provider nor the retry gave a wait; at least 1, default 3600000        |
-| `cooldown_scope` | `OPENCODE_MODEL_FALLBACK_COOLDOWN_SCOPE` | what a limit cools down: `model`, the default, or `provider`, every model of the provider                                                                  |
-| `state_dir`      | `OPENCODE_MODEL_FALLBACK_STATE_DIR`      | where the plugin keeps its state, the cooldowns included; default `$XDG_STATE_HOME/opencode-model-fallback`, else `~/.local/state/opencode-model-fallback` |
-
-`OPENCODE_MODEL_FALLBACK_GRANT_KEY` is a variable only, never a plugin option.
-Use at least 32 characters, for example from `openssl rand -hex 32`, stored
-where you keep secrets. Without it no write runs while unattended and no grant
-can be created.
-
-Lists are comma-separated in a variable and arrays in a plugin option. A
-package's own settings, listed in `options` in `src/project.ts`, take a row
-each here and are read the same way. A `path` is trimmed; `~` and `~/…` (also
-with the platform separator) stand for the home directory (`HOME` when it is
-absolute, else the account's). It must then be absolute and reaches the tool
-normalized, without a filesystem check. `paths` is a list of such paths,
-comma-separated in a variable and an array of strings in a plugin option. Blank
-paths and lists with no items after trimming and dropping blanks count as
-unset. Bounds check only a given value, not an unset option. Refused values are
-`invalid_argument`, naming the variable or option and what it must be.
-
-OpenCode takes the plugin `options` shown above, with lists as arrays and
-`read_only` as a boolean, and falls back to the variables. OpenCode runs
-plugins in its background service, which keeps the environment it started
-with: a variable set where `opencode run` starts has no effect until the
-service is restarted in that environment (`opencode service restart`).
+[Settings](docs/settings.md) before changing the job's variables.
 
 ## Layout
 
@@ -572,6 +530,7 @@ How a release is made is in [`RELEASING.md`](RELEASING.md).
 
 | Document                           | What it covers                                                             |
 | ---------------------------------- | -------------------------------------------------------------------------- |
+| [Settings](docs/settings.md)       | the settings, their flags and variables, and where each harness reads them |
 | [Conventions](docs/conventions.md) | how the tools are named and how they behave, and the rules of the fallback |
 | [Releasing](RELEASING.md)          | how a release is made                                                      |
 | [Contributing](CONTRIBUTING.md)    | how to propose a change and get it merged                                  |
