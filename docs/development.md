@@ -23,8 +23,9 @@ proposed.
    setting of the package's own into `options`, and a variable the tool reads
    besides the settings into `toolVariables`.
 4. Add or update the toolset's skill, `skills/<prefix>-<toolset>/SKILL.md`,
-   whose frontmatter names the toolset under `metadata`, then describe the
-   tool under [Tools and skills](../README.md#tools-and-skills) in the README.
+   whose frontmatter names the toolset under `metadata`, then describe it
+   in [`tools.md`](tools.md), and a new toolset in the README's
+   [Tools and skills](../README.md#tools-and-skills) list too.
 
 [`conventions.md`](conventions.md) has the rules each step follows.
 
