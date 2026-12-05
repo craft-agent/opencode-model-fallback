@@ -222,7 +222,7 @@ try {
     failures.push(`a call to an unregistered RPC did not reject: ${JSON.stringify(none)}`)
   else console.log(`RPC: a call with no plugin registered rejects with type ${none.type}.`)
   if (report?.rpc?.error !== undefined) failures.push(`the RPC probe failed: ${report.rpc.error}`)
-  // A listener gets the bus envelope, the payload under `data`; the README's example relies on it.
+  // A listener gets the bus envelope, the payload under `data`; the example in docs/rpc.md relies on it.
   const roundTrip = report?.events?.round_trip
   const envelope = roundTrip?.received
   if (envelope?.type !== PING_TYPE || !isDeepStrictEqual(envelope?.data, PING_DATA))

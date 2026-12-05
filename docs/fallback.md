@@ -97,7 +97,7 @@ on one model of a provider refuses its other models too. With
 and moves pass over every step of it until the end, instead of meeting one
 refusal per model. The default, `model`, cools only the model. A provider that
 holds several accounts needs a finer split, which your own plugin can make (see
-[Plugging in your own judgment](../README.md#plugging-in-your-own-judgment)). A cooldown never changes
+[Plugging in your own judgment](rpc.md)). A cooldown never changes
 OpenCode's own decision to retry; a [move](#moves) may.
 
 Cooldowns are saved in `cooldowns.json` in the state directory, so they survive

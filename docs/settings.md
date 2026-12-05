@@ -32,11 +32,12 @@ paths and lists with no items after trimming and dropping blanks count as
 unset. Bounds check only a given value, not an unset option. Refused values are
 `invalid_argument`, naming the variable or option and what it must be.
 
-OpenCode takes the plugin `options` shown above, with lists as arrays and
-`read_only` as a boolean, and falls back to the variables. OpenCode runs
-plugins in its background service, which keeps the environment it started
-with: a variable set where `opencode run` starts has no effect until the
-service is restarted in that environment (`opencode service restart`).
+OpenCode takes the plugin `options` shown under
+[Install](../README.md#install), with lists as arrays and `read_only` as a
+boolean, and falls back to the variables. OpenCode runs plugins in its
+background service, which keeps the environment it started with: a variable
+set where `opencode run` starts has no effect until the service is restarted
+in that environment (`opencode service restart`).
 
 ## Skills and toolsets
 
