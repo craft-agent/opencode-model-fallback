@@ -19,6 +19,7 @@ GitHub Releases tagged `v<version>`; consumers pin the npm version.
 - `docs/conventions.md` — the rules every tool follows, and the model
   fallback's own rules ("The model fallback"): its terms, names, settings,
   defaults, state, notices, the OpenCode versions it runs on, and tests.
+- `docs/development.md` — how a tool is added, step by step.
 - Tests sit beside the code they test (`*.test.ts`, `bun test`).
 
 ## Rules
