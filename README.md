@@ -12,9 +12,6 @@ also moves a session, a primary agent's or a subagent's, to the next usable
 model of its route when its model hits a limit. With nothing configured, the
 plugin changes nothing.
 
-[`docs/conventions.md`](docs/conventions.md) describes how the tools are named
-and how they behave, and the rules of the fallback.
-
 ## Install
 
 Install from the npm package, pinned to a version. In the commands below,
@@ -570,6 +567,14 @@ service is restarted in that environment (`opencode service restart`).
   registers only for the toolsets that are on.
 
 How a release is made is in [`RELEASING.md`](RELEASING.md).
+
+## Documentation
+
+| Document                           | What it covers                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| [Conventions](docs/conventions.md) | how the tools are named and how they behave, and the rules of the fallback |
+| [Releasing](RELEASING.md)          | how a release is made                                                      |
+| [Contributing](CONTRIBUTING.md)    | how to propose a change and get it merged                                  |
 
 ## License
 
