@@ -396,25 +396,20 @@ of its route) whose short rate limit got a stretched wait retries after
 ## Tools and skills
 
 The plugin registers no tool by default. Each toolset comes with a skill that
-tells an agent how to use its tools;
-[`docs/settings.md`](docs/settings.md#skills-and-toolsets) says which skills
-each harness registers.
+tells an agent how to use its tools.
 
-### Grants (`grants`)
+| Toolset  | Covers                                                                        |
+| -------- | ----------------------------------------------------------------------------- |
+| `grants` | delegating bounded writes for jobs where no person can answer; off by default |
 
-Off by default. Delegates bounded writes for jobs where no person can answer;
-see [Writes no one is there to approve](docs/permissions.md#writes-no-one-is-there-to-approve).
-
-| Tool                    | What it does                                             | Class          |
-| ----------------------- | -------------------------------------------------------- | -------------- |
-| `fallback_grant_create` | ask a person to delegate one tool's writes within limits | administrative |
-| `fallback_grant_read`   | list grants and their use, or read the usage log         | read           |
-| `fallback_grant_revoke` | remove a grant so no more calls run under it             | overwrite      |
+[`docs/tools.md`](docs/tools.md) lists every tool with what it does and its
+write class.
 
 ## Documentation
 
 | Document                           | What it covers                                                                |
 | ---------------------------------- | ----------------------------------------------------------------------------- |
+| [Tools](docs/tools.md)             | every tool, by toolset, with what it does and its write class                 |
 | [Settings](docs/settings.md)       | the settings, their flags and variables, and where each harness reads them    |
 | [Permissions](docs/permissions.md) | which calls each harness asks about, and grants for writes no one can approve |
 | [Development](docs/development.md) | adding a tool, declaring its options, and the repository's layout             |
