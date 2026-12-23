@@ -293,10 +293,12 @@ The plugin takes these settings:
   `min` and `max` bound a `number` or count the items of a `list` or `paths`.
   Only `type` is required. Its variable is `<envPrefix>_<NAME>`
   uppercased, and its plugin option is the name itself. An option wins
-  over its variable, and a blank text or path or
-  empty list counts as unset. A `path` is trimmed; `~` alone or followed by
-  `/` (or the platform separator) stands for the home directory: `HOME` when
-  it is absolute, else the account's.
+  over its variable, and a blank text or path or empty list counts as unset;
+  given as an option it still wins, so the default applies and not the
+  variable, and a person can undo in one place what the environment sets. A
+  `path` is trimmed; `~` alone or followed by `/` (or the platform separator)
+  stands for the home directory: `HOME` when it is absolute, else the
+  account's.
   The expanded path must be absolute and reaches the tool normalized, without
   a filesystem check. A `paths` value is a list of such paths, comma-separated
   in a variable and an array of strings in a plugin option; items are
