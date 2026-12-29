@@ -18,7 +18,10 @@ proposed.
    `describe(args, context)` for the prompt also throws there what `execute`
    refuses after the same reads, so the plugin refuses the call without a
    question; `execute` keeps the check, since a call whose description could
-   not be told runs without one.
+   not be told runs without one. When the arguments alone do not show what the
+   call will do, as with files to move that are given by path, the tool also
+   declares `needsDescription: true`, and the plugin refuses a call it cannot
+   describe instead of asking without a description.
 2. Test it beside the spec (`<verb>.test.ts`), calling it through `invoke` as
    the plugin does. A tool that runs a program is tested against a fake of
    that program on `PATH`; no test reaches a real service.
