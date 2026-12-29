@@ -15,9 +15,10 @@ proposed.
    calls out of reach whatever the person answers gives
    `gate(args, context)`, which throws for such a call; it is refused before
    anyone is asked, and before `execute`. A write tool that gives
-   `describe(args, context)` for the prompt throws there what `execute` would
-   refuse after the same reads, and the call is then refused without a
-   question too.
+   `describe(args, context)` for the prompt also throws there what `execute`
+   refuses after the same reads, so the plugin refuses the call without a
+   question; `execute` keeps the check, since a call whose description could
+   not be told runs without one.
 2. Test it beside the spec (`<verb>.test.ts`), calling it through `invoke` as
    the plugin does. A tool that runs a program is tested against a fake of
    that program on `PATH`; no test reaches a real service.
