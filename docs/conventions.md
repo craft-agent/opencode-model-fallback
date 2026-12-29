@@ -239,8 +239,9 @@ note`). The prompt shows it wherever no headline can stand: a tool without
   the call's result is that error with its `details`. These are the codes no
   answer changes. Every other failure (`upstream_error`, `rate_limited`,
   `declined`, `internal_error`, an error that is no `ToolError`, the 10 s
-  limit) says nothing about the call, so the person is asked as before. The
-  gate and the grant check come first.
+  limit) says nothing about the call, so the person is asked as before. Before
+  the prompt, the gate and the grant check come first, and a cancelled call
+  stays cancelled.
 - **A call runs on what its prompt showed.** What a person approves is what
   was true when the prompt was drawn; between the answer and the run, a file
   the call reads can be rewritten or a target can change kind. So the
