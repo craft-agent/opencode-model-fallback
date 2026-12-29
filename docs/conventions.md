@@ -219,7 +219,8 @@ note`). The prompt shows it wherever no headline can stand: a tool without
   approval is asked either way, and the targets are never lost with the
   description. The one exception is a `describe` that throws a refusal, which
   says that the call itself cannot run (see "A refusal that `describe` finds"
-  below).
+  below). A tool can opt out of this rule (see "A tool can need its
+  description" below).
 - **A call no answer may let run is refused before anyone is asked.** Some
   calls are out of reach whatever the person would say, such as one naming
   an object the settings keep away from the agent; a prompt for it would
@@ -242,6 +243,19 @@ note`). The prompt shows it wherever no headline can stand: a tool without
   limit) says nothing about the call, so the person is asked as before. Before
   the prompt, the gate and the grant check come first, and a cancelled call
   stays cancelled.
+- **A tool can need its description.** A prompt without a description suits a
+  call whose arguments say everything. Where the arguments only name things,
+  such as the paths of files to move, the answer depends on what the call
+  found there: which files it replaces, what a folder holds. A write tool
+  declares `needsDescription` for that. When its description cannot be told,
+  for whatever reason, the plugin refuses the call before the approval and
+  again before `execute`, and draws no prompt. The result is the error that
+  stopped the description, with its `details`: a `ToolError` as it was thrown,
+  `internal_error` for any other error and for an answer of another shape or
+  with nothing to show, and `upstream_error`, naming the limit, for one that
+  took too long. The price is that the tool stops working while what it reads
+  is out of reach, or takes longer than the limit to read, so only a tool
+  whose arguments do not tell enough declares it.
 - **A call runs on what its prompt showed.** What a person approves is what
   was true when the prompt was drawn; between the answer and the run, a file
   the call reads can be rewritten or a target can change kind. So the
@@ -257,7 +271,9 @@ note`). The prompt shows it wherever no headline can stand: a tool without
   `describe` now throws a refusal, the call fails with that refusal instead,
   since it says what to do about it. A call whose prompt showed no
   description pins nothing and runs as before, and so does every call of a
-  tool without `describe`. A `describe` may also
+  tool without `describe`. A tool that needs its description never runs
+  without a pin: a run that comes without one fails with `stale`. A
+  `describe` may also
   give `pins`, values the prompt does not show that the call must still find
   unchanged (a file's hash, beside a size that can stay the same); they go
   into the hash and nowhere else. A `describe` therefore gives the same
@@ -492,6 +508,10 @@ and the plugin checks them.
   leaves its fact out, or fails with another code. `execute` still makes every
   check itself, since a call without a pin and a call whose description could
   not be told reach it with no `describe` before it.
+- A write tool may declare `needsDescription: true`, so that the plugin
+  neither asks about nor runs a call it cannot describe (see "Write
+  classes"). `defineTool` refuses it on a tool without `describe`, and on a
+  read tool, which no one is asked about.
 - A write tool may declare `bounds` and `measure(args, context)`, which say
   what a grant over it can limit beyond its targets, rate and expiry, and
   what this call's values are (see "Writes
