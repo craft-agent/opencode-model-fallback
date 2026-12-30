@@ -12,8 +12,16 @@ OpenCode grants any action no rule names, so a write runs unasked unless a rule
 asks for it: add the `fallback_*` rule shown under
 [Install](../README.md#install).
 
-A call a tool's `gate` refuses never runs, whatever the answer. The plugin
-refuses it before it asks, so no prompt shows it.
+A call a tool's `gate` refuses never runs, whatever the answer. Neither does
+one the tool finds it must refuse while it describes the call for the prompt,
+such as a call on a record that is gone. The plugin refuses both before it
+asks, so no prompt shows them.
+
+The prompt also shows what a call carries, as far as the tool can tell. When it
+cannot, because what it reads is out of reach, the prompt names only what the
+tool is about to do and its targets. A tool for which that is not enough, such
+as one that moves files, is refused instead, with the reason, and can be
+called again once that is fixed.
 
 ## Writes no one is there to approve
 
